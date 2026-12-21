@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#080d13">
   <title>Cade Wrinkle | Cybersecurity Analyst</title>
-  <meta name="description" content="Explore Cade Wrinkle’s work in cloud security monitoring, vulnerability assessment, web application security and open-source intelligence. Try a simulated sign-in review.">
+  <meta name="description" content="Explore Cade Wrinkle’s work in cloud security monitoring, vulnerability assessment, web application security and open-source intelligence. Explore a simulated review of sign-ins, endpoint events, and Nessus findings.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Crect width='52' height='52' rx='12' fill='%23080d13'/%3E%3Cpath d='M17 16H11L5 22V30L11 36H17M19 15L25 36L31 22L37 36L46 15' stroke='%236ef4cd' stroke-width='4' fill='none'/%3E%3C/svg%3E">
   <style>
 :root{
@@ -122,24 +122,11 @@ dialog form{position:sticky;top:0;display:flex;align-items:center;justify-conten
 .eyebrow{font-size:.72rem;margin-bottom:.8rem}
 dialog h2{font-size:clamp(1.75rem,4vw,2.2rem);margin-bottom:1rem}
 dialog em{color:var(--soft);display:block;font-size:.94rem}
-.events,.checks,.assessment,.note{background:#081018;border:1px solid #2a404e;border-radius:10px;overflow:hidden;margin-top:1.3rem}
-.events{margin-bottom:1.3rem}
-.events div,.checks button{display:flex;align-items:center;gap:1rem;padding:13px 16px}
-.events div+div,.checks button:not(:first-child){border-top:1px solid var(--line)}
-.events span{color:var(--mint);margin-left:auto}
-.events span,.events time,.checks button span{font:.825rem var(--mono)}
-.events strong{font-size:.94rem}
-.checks button{width:100%;font-weight:600;color:var(--paper);text-align:left;line-height:1.38}
-.checks button span{color:var(--mint)}
-.checks button:focus-visible{outline-offset:-3px}
-.checks button::after{content:"+";margin-left:auto;color:var(--mint);font-size:1.15rem}
-.checks button[aria-expanded=true]::after{content:"−"}
-.checks button.read[aria-expanded=false]::after{content:"✓"}
-.checks button:is(:hover,[aria-expanded=true]){background:#192931}
-.checks div{padding:14px 16px;font-size:.95rem}
-.assessment,.note{background:#102329;padding:1.25rem}
+ .note{border:1px solid #2a404e;border-radius:10px;margin-top:1.3rem}
+.note{background:#081018;border:1px solid #2a404e;border-radius:10px;overflow:hidden;margin-top:1.3rem}
+.note{background:#102329;padding:1.25rem}
 dialog h3{font-size:1rem;color:var(--mint);margin-bottom:.55rem;letter-spacing:0}
-.assessment p,.note p{font-size:.95rem}
+.note p{font-size:.95rem}
 .no-js .sky,.no-js .menutoggle{display:none}
 .no-js .bio{width:100%}
 .no-js a{color:var(--mint)}
@@ -204,10 +191,6 @@ dialog h3{font-size:1rem;color:var(--mint);margin-bottom:.55rem;letter-spacing:0
   .card h3{font-size:1.34rem}
   #skills+ul{grid-template-columns:1fr}
   #skills+ul li{border-left:2px solid #38505a;border-top:0;padding:0 0 0 1rem}
-  .events div{flex-wrap:wrap;gap:.25rem .55rem}
-  .events time{width:100%}
-  .events span{font-size:.76rem}
-  .checks button{gap:.65rem}
 }
 @media(max-width:395px){
   .cta{gap:.9rem}
@@ -229,6 +212,77 @@ dialog h3{font-size:1rem;color:var(--mint);margin-bottom:.55rem;letter-spacing:0
   .intro,.chapter,.card{min-height:0;display:block;background:white;padding:1rem 0;border:0}
   .bio{width:100%}.cards{display:block}.card .summary{padding:0}.blurb,.kind{color:#111}
   .entry,.card{break-inside:avoid}
+}
+
+/* A three-part review. All data is included in the page. */
+dialog:has(.review){width:min(calc(100% - 24px),690px);max-height:92dvh;scroll-padding:76px 0 20px}
+.review h2{margin-bottom:.62rem}
+.daily,.review-step>p:not(.source){line-height:1.52}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #334653;margin:1.35rem 0;gap:4px}
+.steps button{display:flex;justify-content:center;align-items:center;gap:.6rem;font-size:.95rem;color:var(--soft);font-weight:600;padding:.6rem .18rem .78rem;border-bottom:2px solid transparent}
+.steps button span{font:.76rem var(--mono);color:var(--soft)}
+.steps button[aria-pressed="true"]{color:var(--paper);border-color:var(--mint)}
+.steps button.done span,.steps button[aria-pressed="true"] span,.steps button:hover{color:var(--mint)}
+.review .source{color:var(--mint);font:600 .75rem/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.review h3{color:var(--paper);font-size:1.22rem;line-height:1.27;margin:.35rem 0 .5rem;letter-spacing:-.02em;text-wrap:pretty}
+.review h3:focus{outline:none}
+.review table,.scan-info{margin:1rem 0;background:#09111a;border:1px solid #283b49;border-radius:10px;border-spacing:0;overflow:hidden;width:100%;text-align:left}
+.review td,.review th{padding:.64rem .85rem;line-height:1.42}
+.review td{font-size:.93rem;border-top:1px solid #203240;color:#dce9f1}
+.review th,.scan-info dt{font:500 .78rem/1.45 var(--mono);color:#a4baca}
+.review th{background:#142430}
+.review td:first-child{font-family:var(--mono);font-size:.86rem}
+.review .ok{color:var(--mint)}
+.review .warn{color:#ffbd86}
+.scan-info{display:grid;grid-template-columns:1fr 1fr}
+.scan-info div{padding:.9rem 1rem}
+.scan-info div+div{border-left:1px solid var(--line)}
+.scan-info dd{font-size:.97rem;margin:0;color:var(--paper)}
+.inspect{display:flex;width:100%;align-items:center;justify-content:space-between;gap:.35rem;min-height:46px;padding:.72rem 1rem;border-radius:9px;color:var(--mint);background:#11282a;border:1px solid #2b655c;font-weight:580;line-height:1.4;text-align:left;font-size:.96rem}
+.inspect::after{content:"+";font:1.2rem var(--mono)}
+.inspect[aria-expanded=true]::after{content:"−"}
+.inspect:hover{background:#18383b}
+.finding{padding-top:1rem}
+.finding table{margin-top:0}
+.evidence{color:#d9edf9;background:#081119;border-left:2px solid #67b9f1;font:.83rem/1.57 var(--mono);padding:.75rem .95rem}
+.finding h4{color:var(--paper);font-size:1rem;line-height:1.25;margin:.95rem 0 .38rem}
+.finding p:last-child,.recap li,.recap p:last-child{font-size:.96rem;line-height:1.5}
+.recap ul{margin:1rem 0 1.25rem}
+.recap li+li{margin-top:.8rem}
+.recap li strong{display:block}
+.recap p:last-child{background:#102329;padding:.9rem 1rem;border-radius:10px;color:#d7f8ef}
+.review-footer{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:1.12rem;min-height:36px;flex-wrap:wrap}
+.progress{color:var(--soft);font:.8rem var(--mono)}
+.continue:not([hidden]){display:flex;align-items:center;gap:.45rem;color:#06221d;background:var(--mint);border-radius:7px;font-size:.92rem;font-weight:620;padding:.54rem .8rem}
+.continue:hover{background:#a2ffe7}
+.case-preview body{min-height:100dvh;display:grid;place-items:center;padding:12px 0}
+.case-preview dialog{position:relative;inset:auto;margin:0 auto;box-shadow:0 14px 65px #0005}
+.case-preview dialog form::after{content:"Cade Wrinkle";color:var(--paper);font:600 .84rem/1.4 var(--mono)}
+@media(max-width:525px){
+  dialog:has(.review){--pad:17px;font-size:.94rem;max-height:94dvh}
+  dialog:has(.review) form{padding-top:10px;padding-bottom:10px}
+  dialog:has(.review) #detail-body{padding-top:1.25rem}
+  .review h2{font-size:1.58rem}
+  .review h3{font-size:1.1rem}
+  .steps{margin:1rem 0 1.15rem}
+  .steps button{font-size:.88rem;gap:.32rem}
+  .steps button span{font-size:.69rem}
+  .review td,.review th{padding:.6rem .36rem;font-size:.8rem}
+  .review td:first-child{font-size:.78rem}
+  .review th{font-size:.7rem}
+  .progress{font-size:.74rem}
+  .continue:not([hidden]){font-size:.86rem;padding:.6rem .65rem;gap:.32rem}
+  .case-preview dialog form::after{display:none}
+  dialog:has(.review) #category{font-size:.65rem}
+  .inspect{font-size:.93rem;padding:.66rem .8rem}
+}
+@media(max-width:375px){
+  .steps button{flex-direction:column;gap:.1rem;font-size:.84rem}
+  .review td,.review th,.review td:first-child{font-size:.72rem;padding:.58rem .25rem}
+  .review th{font-size:.64rem}
+  .scan-info div{padding:.68rem}
+  .scan-info dd{font-size:.85rem}
+  .continue:not([hidden]){font-size:.82rem;padding:.56rem .48rem}
 }
 
   </style>
@@ -265,24 +319,84 @@ dialog h3{font-size:1rem;color:var(--mint);margin-bottom:.55rem;letter-spacing:0
     <div id="detail-body"></div>
   </dialog>
   <template id="lab">
-    <p class="eyebrow">Simulated case · Identity</p>
-    <h2 id="detail-title">Two cities, nine minutes</h2>
-    <p>One account signed in successfully from two countries. These fictional records show how I’d review an unusual travel alert.</p>
-    <div class="events">
-      <div><time>14:02 UTC</time><strong>New York, US</strong><span>Success</span></div>
-      <div><time>14:11 UTC</time><strong>London, UK</strong><span>Success</span></div>
+    <p class="eyebrow">My daily workflow · Simulated data</p>
+    <div class="review">
+      <h2 id="detail-title">One laptop, three checks</h2>
+      <p class="daily">I review Azure logs in Microsoft Sentinel, check endpoint events, and run Nessus scans. Here’s how I’d review three events involving a fictional laptop, <strong>LT-042</strong>.</p>
+      <div class="steps" role="group" aria-label="Choose a review">
+        <button type="button" aria-pressed="true"><span>01</span> Sign-ins</button>
+        <button type="button" aria-pressed="false"><span>02</span> Endpoint</button>
+        <button type="button" aria-pressed="false"><span>03</span> Nessus</button>
+      </div>
+      <section class="review-step">
+        <p class="source">Microsoft Sentinel</p>
+        <h3 tabindex="-1">New York to London in nine minutes?</h3>
+        <p>Both sign-ins succeeded on the same account. I’d check whether the device changed along with the location.</p>
+        <table aria-label="Simulated Azure sign-ins for one account">
+          <thead><tr><th>UTC</th><th>Location</th><th>Device</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>14:02</td><td>New York</td><td>LT-042</td><td class="ok">Success</td></tr>
+            <tr><td>14:11</td><td>London</td><td>LT-042</td><td class="ok">Success</td></tr>
+          </tbody>
+        </table>
+        <button class="inspect" type="button" aria-expanded="false" aria-controls="vpn-finding">Check the VPN log</button>
+        <div class="finding" id="vpn-finding" hidden>
+          <p class="evidence">14:10 UTC · LT-042 connected to the approved London VPN gateway.</p>
+          <h4>What I’d note</h4>
+          <p>The same laptop appears in both records. The VPN connection one minute before the London sign-in could explain the location change. I’d verify that the user expected the session before closing the review.</p>
+        </div>
+      </section>
+      <section class="review-step" hidden>
+        <p class="source">Endpoint security</p>
+        <h3 tabindex="-1">Did the flagged file run?</h3>
+        <p>When I review an endpoint alert, I look for the action the security tool took and any evidence that the file ran.</p>
+        <table aria-label="Simulated endpoint detection">
+          <thead><tr><th>UTC</th><th>Device</th><th>File</th><th>Event</th></tr></thead>
+          <tbody><tr><td>14:26</td><td>LT-042</td><td>setup.exe</td><td class="warn">Flagged</td></tr></tbody>
+        </table>
+        <button class="inspect" type="button" aria-expanded="false" aria-controls="endpoint-finding">Review the device timeline</button>
+        <div class="finding" id="endpoint-finding" hidden>
+          <p class="evidence">14:26 UTC · Quarantine succeeded.<br>14:20–14:35 UTC · No matching process start appears in the available logs.</p>
+          <h4>What I’d note</h4>
+          <p>I can confirm quarantine. I don’t see evidence of execution in this time window. I’d check whether the device was reporting continuously before drawing a stronger conclusion.</p>
+        </div>
+      </section>
+      <section class="review-step" hidden>
+        <p class="source">Tenable Nessus</p>
+        <h3 tabindex="-1">Which finding needs follow-up?</h3>
+        <p>After each scan, I look for findings that call for a fix. Some entries simply describe what’s installed.</p>
+        <dl class="scan-info"><div><dt>Device</dt><dd>LT-042</dd></div><div><dt>Scan type</dt><dd>Credentialed</dd></div></dl>
+        <button class="inspect" type="button" aria-expanded="false" aria-controls="scan-finding">Run a simulated scan</button>
+        <div class="finding" id="scan-finding" hidden>
+          <table aria-label="Simulated Nessus findings">
+            <thead><tr><th>Severity</th><th>Finding</th></tr></thead>
+            <tbody><tr><td class="warn">High</td><td>Browser security update missing</td></tr>
+            <tr><td>Info</td><td>Installed software inventory</td></tr></tbody>
+          </table>
+          <h4>What I’d note</h4>
+          <p>The inventory helps me verify the browser version. I’d flag the missing security update for patching and recommend a rescan to confirm the fix.</p>
+        </div>
+      </section>
+      <section class="review-step recap" hidden>
+        <p class="source">Sample review notes · LT-042</p>
+        <h3 tabindex="-1">What I’d pass along</h3>
+        <ul>
+          <li><strong>Sign-ins</strong> The VPN timing fits the location change. Confirm the session with the user.</li>
+          <li><strong>Endpoint</strong> The file was quarantined. No matching process start appears in the reviewed window.</li>
+          <li><strong>Vulnerability</strong> Verify the browser version, apply the missing security update, and rescan.</li>
+        </ul>
+        <p>All three records concern the same laptop. I’d keep the findings separate until there’s evidence that one caused another.</p>
+      </section>
+      <div class="review-footer"><span class="progress" role="status" aria-live="polite">0 of 3 reviewed</span><button type="button" class="continue" hidden></button></div>
     </div>
-    <p><strong>Did someone else use the account?</strong> The locations alone leave that question open. Select each check to see what changes the assessment.</p>
-    <div class="checks">
-      <button type="button" aria-expanded="false" aria-controls="network"><span>01</span> Check the network</button>
-      <div id="network" hidden>The London address belongs to an approved corporate VPN gateway. An IP lookup can locate the gateway even when the user is in another country.</div>
-      <button type="button" aria-expanded="false" aria-controls="device"><span>02</span> Compare the devices</button>
-      <div id="device" hidden>Both events show the same managed laptop. The VPN log records that device connecting to London at 14:10 UTC, one minute before the second sign-in.</div>
-      <button type="button" aria-expanded="false" aria-controls="session"><span>03</span> Review the session</button>
-      <div id="session" hidden>The user confirms starting the VPN. The session shows routine application activity, with no unexpected changes to account privileges or authentication methods.</div>
-    </div>
-    <div class="assessment" hidden><h3>Assessment · Likely benign</h3><p>The VPN connection explains the location change. I’d document the matching device, connection time and user confirmation. A conflicting device or an unexplained account change would warrant further investigation.</p></div>
   </template>
+  <!-- {% comment %} -->
+  <script>
+    // Direct file preview only. Jekyll removes this block when it builds the portfolio.
+    document.documentElement.classList.add('case-preview');
+    document.title='My daily security workflow | Cade Wrinkle';
+  </script>
+  <!-- {% endcomment %} -->
   <script>
 (() => {
   const one = (selector, root = document) => root.querySelector(selector);
@@ -318,7 +432,7 @@ dialog h3{font-size:1rem;color:var(--mint);margin-bottom:.55rem;letter-spacing:0
   document.addEventListener('focusin',e=>{if(!one('header').contains(e.target)) showMenu(false)});
   const cta = document.createElement('div');
   cta.className='cta';
-  cta.innerHTML = '<a class="primary" href="#projects">Explore projects '+icon('M12 4v16m-6-6 6 6 6-6')+'</a><button class="try" type="button">'+icon('M9.5 7.8 16 12l-6.5 4.2z M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',20)+' Try a log review</button>';
+  cta.innerHTML = '<a class="primary" href="#projects">Explore projects '+icon('M12 4v16m-6-6 6 6 6-6')+'</a><button class="try" type="button">'+icon('M9.5 7.8 16 12l-6.5 4.2z M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',20)+' See my workflow</button>';
   bio.append(cta);
   const modal=one('#detail'), body=one('#detail-body');
   const show=()=>{
@@ -330,28 +444,69 @@ dialog h3{font-size:1rem;color:var(--mint);margin-bottom:.55rem;letter-spacing:0
   };
   modal.addEventListener('click',e=>{
     const r=modal.getBoundingClientRect();
-    if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)) modal.close();
+    if(!offline&&e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)) modal.close();
   });
   function playCase(){
     body.replaceChildren(one('#lab').content.cloneNode(true));
-    const seen = new Set();
-    const checks = all('.checks button',body);
-    for(const button of checks) button.onclick=()=>{
-      const panel=button.nextElementSibling;
-      panel.hidden=!panel.hidden;
-      button.setAttribute('aria-expanded',String(!panel.hidden));
-      button.classList.add('read');
-      seen.add(button);
-      if(seen.size===checks.length){
-        const assessment=one('.assessment',body);
-        if(assessment.hidden){
-          assessment.hidden=false;
-          assessment.setAttribute('role','status');
-          modal.scrollTop=modal.scrollHeight;
-        }
-      }
+    const steps=all('.review-step',body), choices=all('.steps button',body);
+    const actions=all('.inspect',body), next=one('.continue',body), progress=one('.progress',body);
+    const labels=['Sign-ins','Endpoint','Nessus'];
+    const prompts=actions.map(b=>b.textContent);
+    const seen=new Set();
+    let current=0, target=0;
+    function update(){
+      choices.forEach((button,i)=>{
+        button.setAttribute('aria-pressed',String(current===i));
+        button.classList.toggle('done',seen.has(i));
+        one('span',button).textContent=seen.has(i)?'✓':'0'+(i+1);
+        button.setAttribute('aria-label',labels[i]+(seen.has(i)?', reviewed':''));
+      });
+      progress.textContent=seen.size+' of 3 reviewed';
+      target=[1,2,3].map(offset=>(current+offset)%3).find(i=>!seen.has(i))??3;
+      next.hidden=current!==3&&!seen.has(current);
+      next.textContent=current===3?'Start over':target===3?'See my notes':'Next · '+labels[target];
+      next.insertAdjacentHTML('beforeend',current===3?'':right);
+    }
+    function select(i,fromNext=false){
+      current=i;
+      steps.forEach((step,n)=>step.hidden=n!==i);
+      update();
+      modal.scrollTop=0;
+      if(fromNext)one('h3',steps[i]).focus({preventScroll:true});
+    }
+    choices.forEach((button,i)=>button.onclick=()=>select(i));
+    actions.forEach((button,i)=>{
+      button.onclick=()=>{
+        const panel=button.nextElementSibling;
+        panel.hidden=!panel.hidden;
+        button.setAttribute('aria-expanded',String(!panel.hidden));
+        button.textContent=panel.hidden?prompts[i]:'Hide '+['VPN details','device timeline','scan results'][i];
+        if(!panel.hidden)seen.add(i);
+        update();
+        const end=one('.review-footer',body).getBoundingClientRect().bottom;
+        const start=button.getBoundingClientRect().top;
+        const top=one('form',modal).getBoundingClientRect().bottom;
+        const bottom=modal.getBoundingClientRect().bottom;
+        if(!panel.hidden && end>bottom)modal.scrollTop+=Math.max(0,Math.min(start-top-8,end-bottom+20));
+      };
+    });
+    next.onclick=()=>{
+      if(current===3){playCase();one('.steps button',body).focus({preventScroll:true});return}
+      select(target,true);
     };
-    show();
+    update();
+    if(offline){
+      one('#category').textContent=one('.eyebrow',body).textContent;
+      one('.eyebrow',body).remove();
+      modal.open=true;modal.scrollTop=0;
+    }else show();
+  }
+  const offline=document.documentElement.classList.contains('case-preview');
+  if(offline){
+    document.body.replaceChildren(modal,one('#lab'));
+    one('.close',modal).remove();
+    playCase();
+    return;
   }
   one('.try').onclick=playCase;
   const projects=one('#projects')?.closest('.chapter');
@@ -376,7 +531,7 @@ dialog h3{font-size:1rem;color:var(--mint);margin-bottom:.55rem;letter-spacing:0
     }
     const cards = document.createElement('div');
     cards.className='cards';
-    cards.append(card('mint','Interactive demo','Sign-in investigation','Two successful sign-ins, nine minutes apart and an ocean between them. What explains the alert?','Review the logs',illustrations[0],playCase));
+    cards.append(card('mint','Interactive demo','My daily security review','Follow a fictional laptop through a Sentinel log review, an endpoint alert, and a Nessus scan.','Walk through my day',illustrations[0],playCase));
     research.forEach((p,index)=>{
       const title=one('#'+p.id,projects);
       if(!title) return;
