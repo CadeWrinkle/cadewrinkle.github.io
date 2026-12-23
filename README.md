@@ -40,4 +40,4 @@ Official GitHub documentation: https://docs.github.com/en/pages/getting-started-
 
 ## Validation
 
-The previous version's interactive logic passed simulated DOM tests for all seven scenarios and all 22 questions. This package contains the same JavaScript and stylesheet separated into their own files; the HTML loads both by relative paths. It has not yet been visually checked in a real browser in this environment or published. Review on desktop and mobile before deploying.
+The previous version's interactive logic passed simulated DOM tests for all seven scenarios and all 22 questions. This revision keeps that JavaScript unchanged and adds the recruiter-friendly professional overview, grouped experience, individual certifications, and refined typography in the HTML and CSS. The HTML loads both files by relative paths. It has not yet been visually checked in a real browser in this environment or published. Review on desktop and mobile before deploying.

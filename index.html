@@ -16,7 +16,7 @@
 <div class="wrap nav">
 <a href="#top" class="brand" aria-label="Cade Wrinkle — home"><span class="brandmark">CW</span><small>CADE<br>WRINKLE</small></a>
 <nav class="nav-links" id="nav-links" aria-label="Main navigation">
-<a href="#lab">Analyst lab</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#education">Education</a>
+<a href="#work">What I do</a><a href="#lab">Analyst lab</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#education">Education</a>
 </nav>
 <div class="socials"><a class="nav-social" href="https://github.com/CadeWrinkle" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow">↗</span></a><a class="nav-social" href="https://www.linkedin.com/in/cade-wrinkle/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow">↗</span></a></div>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
@@ -29,8 +29,9 @@
 <p class="eyebrow">Cybersecurity analyst</p>
 <h1>Cade Wrinkle<span class="accent">.</span></h1>
 <p class="hero-tag">Investigate. Prioritize. Protect.</p>
-<p class="hero-copy">I use <strong>Microsoft Sentinel</strong> to review security events in Azure and <strong>Tenable Nessus</strong> to assess vulnerabilities. Outside work, I test web applications through bug bounty programs and build tools for open-source intelligence (OSINT).</p>
-<div class="hero-actions"><a href="#lab" class="btn primary">Try my analyst lab <span aria-hidden="true">↓</span></a><a href="#projects" class="btn secondary">Explore projects <span aria-hidden="true">↗</span></a></div>
+<p class="hero-copy">I help organizations make sense of cybersecurity risks: reviewing suspicious activity, identifying weaknesses in systems, and researching potential exposure through third-party infrastructure.</p>
+<p class="hero-copy hero-copy-secondary">I work with <strong>Microsoft Sentinel</strong> in Azure and <strong>Tenable Nessus</strong>. Outside work, I test web applications through authorized bug bounty programs and build open-source intelligence (OSINT) tools.</p>
+<div class="hero-actions"><a href="#work" class="btn primary">See what I do <span aria-hidden="true">↓</span></a><a href="#lab" class="btn secondary">Try my analyst lab <span aria-hidden="true">↗</span></a></div>
 <div class="tech-line"><span>Security operations</span><span>Vulnerability assessment</span><span>Threat intelligence</span></div>
 </div>
 <div class="globe-module">
@@ -43,9 +44,45 @@
 </div>
 </section>
 
+<section id="work" class="section wrap" aria-labelledby="work-heading">
+<div class="section-head work-section-head">
+<div><p class="section-kicker">My day-to-day work</p><h2 id="work-heading">What I do</h2></div>
+<p>Good security decisions start with understanding what happened, what is at risk, and what needs attention. My work brings together technical evidence, research, and planning to help answer those questions.</p>
+</div>
+<div class="work-grid">
+<article class="work-card">
+<p class="work-tool">Microsoft Sentinel · Azure</p>
+<h3>Understand suspicious activity</h3>
+<p>Systems continuously record events such as sign-ins and other security-related activity. I review these records in Microsoft Sentinel to look for unusual patterns and understand which events deserve a closer look.</p>
+<p class="work-value"><strong>Why it matters:</strong> Context helps separate routine activity from signs of a potential security incident.</p>
+</article>
+<article class="work-card">
+<p class="work-tool">Tenable Nessus</p>
+<h3>Identify weaknesses in systems</h3>
+<p>I run vulnerability scans and review the findings on individual systems. A scan can flag outdated software, insecure configurations, and other potential weaknesses that should be investigated.</p>
+<p class="work-value"><strong>Why it matters:</strong> Understanding which systems may be exposed helps an organization focus its remediation efforts.</p>
+</article>
+<article class="work-card">
+<p class="work-tool">OSINT · Threat intelligence</p>
+<h3>Research third-party exposure</h3>
+<p>I examine publicly available information about digital infrastructure, vendors, and their relationships. The goal is to identify connections that may warrant further investigation across the supply chain.</p>
+<p class="work-value"><strong>Why it matters:</strong> Security risk can extend beyond an organization's own network to the services and suppliers it relies on.</p>
+</article>
+<article class="work-card">
+<p class="work-tool">NIST RMF · Incident response · Recovery</p>
+<h3>Prepare for security incidents</h3>
+<p>I help develop incident response and disaster recovery plans. During my internship, I also helped write security policies, operating procedures, and system security plans aligned with the NIST Risk Management Framework.</p>
+<p class="work-value"><strong>Why it matters:</strong> Clear plans and responsibilities help teams respond to disruptions and recover more effectively.</p>
+</article>
+</div>
+<p class="work-projects">Beyond my professional role, I independently research web application security through authorized bug bounty programs and am developing an open-source intelligence platform to explore infrastructure relationships. <a href="#projects">Explore my projects <span aria-hidden="true">↗</span></a></p>
+<div class="work-bridge"><div><h3>See how this works in practice</h3><p>The interactive lab below puts you in the analyst's seat with fictional examples of sign-in logs, endpoint activity, vulnerability findings, infrastructure records, and incident decisions. No cybersecurity background is required, and more technical details are available in every scenario.</p></div><a href="#lab" class="btn primary">Explore the lab <span aria-hidden="true">↓</span></a></div>
+</section>
+
 <section id="lab" class="section wrap">
-<div class="section-head"><div><p class="section-kicker">Hands-on work sample</p><h2>My daily security review</h2></div><p>Step into the analyst's seat. Inspect simulated telemetry, weigh the evidence and decide what to do next. Each scenario explains the reasoning behind the answer.</p></div>
-<div class="lab-intro"><p class="lab-note"><strong>Seven independent investigations.</strong> All logs, hosts, domains and outcomes are synthetic training examples, not live systems, client data or screenshots of commercial software.</p><p class="lab-counts"><b id="total-lessons">7</b> scenarios &nbsp;·&nbsp; <b id="total-questions">22</b> decisions</p></div>
+<div class="section-head"><div><p class="section-kicker">Hands-on work sample</p><h2>Interactive analyst lab</h2></div><p>Explore examples inspired by my professional work, training, and independent research. Learn how security analysts interpret information, evaluate risk, and make decisions.</p></div>
+<div class="lab-how" aria-label="How to use the lab"><div><strong>Choose a scenario</strong><p>Pick a topic that interests you. No technical experience is required.</p></div><div><strong>Explore the evidence</strong><p>Look through sample records, run simulated filters, or inspect a relationship graph.</p></div><div><strong>Make a decision</strong><p>Choose an answer and learn why it is or isn't supported by the evidence.</p></div></div>
+<div class="lab-intro"><p class="lab-note"><strong>Designed for any level of experience.</strong> All logs, hosts, domains and outcomes are fictional training examples. The lab does not connect to live systems or use employer data.</p><p class="lab-counts"><b id="total-lessons">7</b> scenarios &nbsp;·&nbsp; <b id="total-questions">22</b> decisions</p></div>
 <noscript><p class="lab-note">Enable JavaScript to use the interactive analyst lab and digital globe.</p></noscript>
 <div id="lab-shell" class="lab-shell">
 <div class="lab-toolbar"><div class="lab-toolbar-left"><span class="dot"></span> Analyst lab <span style="color:var(--faint);font:10px var(--mono)">/ SIMULATION</span></div><div class="lab-toolbar-right"><span id="progress-label" class="progress-label">0 / 22 checked</span><span id="progress-pct">0%</span><button id="reset-progress" type="button">Reset</button></div></div>
@@ -68,8 +105,21 @@
 <section id="experience" class="section wrap">
 <div class="section-head"><div><h2>Experience</h2></div></div>
 <div class="timeline">
-<article class="timeline-item current"><div class="timeline-title"><h3>Cybersecurity Analyst</h3><p>August 2025 – present</p></div><div class="timeline-detail"><ul class="list-clean"><li>Review Azure logs and security events in Microsoft Sentinel.</li><li>Run Tenable Nessus scans and review the vulnerabilities flagged on each system.</li><li>Research public infrastructure records and vendor relationships to identify potential exposure across the supply chain.</li><li>Help develop incident response and disaster recovery plans.</li></ul></div></article>
-<article class="timeline-item"><div class="timeline-title"><h3>Cybersecurity Intern</h3><p>May – August 2025</p></div><div class="timeline-detail"><ul class="list-clean"><li>Researched publicly available information about infrastructure, contracts, and personnel to support threat intelligence work.</li><li>Helped write security policies, standard operating procedures, and system security plans aligned with the NIST Risk Management Framework.</li></ul></div></article>
+<article class="timeline-item career-group">
+<div class="career-roles">
+<div class="timeline-title current-role"><h3>Cybersecurity Analyst</h3><p>August 2025 – present</p></div>
+<div class="timeline-title"><h3>Cybersecurity Intern</h3><p>May – August 2025</p></div>
+</div>
+<div class="timeline-detail career-detail">
+<p>My cybersecurity experience began with threat intelligence and risk management documentation during my internship, and has grown to include day-to-day security operations and vulnerability assessment in my current analyst role.</p>
+<ul class="list-clean">
+<li><strong>Security operations:</strong> Review Azure logs and security events in Microsoft Sentinel to understand observed activity and identify events that may require further investigation.</li>
+<li><strong>Vulnerability assessment:</strong> Run Tenable Nessus scans and review findings on the affected systems to help understand potential weaknesses and areas that need attention.</li>
+<li><strong>Threat intelligence and supply-chain risk:</strong> Research public infrastructure records, vendor relationships, contracts, and personnel to provide context for threat intelligence work and identify possible exposure across the supply chain.</li>
+<li><strong>Security governance and resilience:</strong> Contributed to security policies, standard operating procedures, and system security plans aligned with the NIST Risk Management Framework as an intern. In my current role, I help develop incident response and disaster recovery plans to support coordinated response and recovery.</li>
+</ul>
+</div>
+</article>
 <article class="timeline-item"><div class="timeline-title"><h3>Computer Support Assistant</h3><p>Wright State University · May 2023 – August 2024</p></div><p class="timeline-detail">I resolved Windows and macOS support tickets in ServiceNow, configured network drives, installed software, and helped instructors troubleshoot classroom technology.</p></article>
 </div>
 </section>
@@ -84,9 +134,11 @@
 <div class="section-head"><div><h2>Certifications</h2></div></div>
 <div class="cert-grid">
 <div class="cert"><span class="cert-icon">CySA+</span><div><strong>CompTIA Cybersecurity Analyst (CySA+)</strong><p>CompTIA</p></div><span class="cert-year">2026</span></div>
-<div class="cert"><span class="cert-icon">S+ N+</span><div><strong>CompTIA Security+ and Network+</strong><p>CompTIA</p></div><span class="cert-year">2025</span></div>
+<div class="cert"><span class="cert-icon">Sec+</span><div><strong>CompTIA Security+</strong><p>CompTIA</p></div><span class="cert-year">2025</span></div>
+<div class="cert"><span class="cert-icon">Net+</span><div><strong>CompTIA Network+</strong><p>CompTIA</p></div><span class="cert-year">2025</span></div>
 <div class="cert"><span class="cert-icon">SC900</span><div><strong>Microsoft Security, Compliance, and Identity Fundamentals (SC-900)</strong><p>Microsoft</p></div><span class="cert-year">2025</span></div>
-<div class="cert"><span class="cert-icon">Pro</span><div><strong>TestOut Ethical Hacker Pro and PC Pro</strong><p>TestOut</p></div><span class="cert-year">2024</span></div>
+<div class="cert"><span class="cert-icon">EH Pro</span><div><strong>TestOut Ethical Hacker Pro</strong><p>TestOut</p></div><span class="cert-year">2024</span></div>
+<div class="cert"><span class="cert-icon">PC Pro</span><div><strong>TestOut PC Pro</strong><p>TestOut</p></div><span class="cert-year">2024</span></div>
 </div><p class="cert-note">I’m currently studying for <strong>CompTIA PenTest+</strong>.</p>
 </section>
 
