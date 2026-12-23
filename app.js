@@ -92,6 +92,28 @@ const lessons = [
  ]
 },
 {
+ id:"osint-basics",icon:"OSINT",title:"OSINT fundamentals",sub:"DNS · certificates · RDAP",category:"Open-source intelligence",time:"3–4 min",
+ description:"A fictional vendor uses vendor.example, but two other support-related domain names appear during public-source research. Filter the sample records, compare evidence from different sources, and determine which relationship is best supported.",
+ why:"I use publicly available infrastructure and vendor information to support threat intelligence research. This exercise shows how an analyst can gather context, corroborate evidence, and report uncertainty without accessing private accounts or scanning real systems.",
+ evidenceTitle:"Public-record explorer · fictional vendor",type:"osint",source:["ICANN: Registration Data Lookup","https://lookup.icann.org/en/faq"],source2:["Certificate Transparency: Public logs","https://certificate.transparency.dev/logs/"],
+ headers:["Record source","Domain","Observation"],
+ rows:[
+ {c:["WEB-01 · Official site","vendor.example","Public help page links to support.vendor.example"],source:"web",d:"A fictional official vendor help page explicitly links to support.vendor.example. This is stronger corroboration of the intended vendor support service than a technical resemblance alone. An official link can still change or be compromised; verify freshness and context."},
+ {c:["DNS-01 · A record","vendor.example","203.0.113.42"],source:"dns",d:"The sample DNS A record maps the vendor domain to a documentation-only IPv4 address. An A record associates a hostname with an address; it does not independently identify who controls every service at that address."},
+ {c:["DNS-02 · A record","vendor-help.example","203.0.113.42"],source:"dns",d:"The similar-looking domain shares the vendor's example IP. Shared hosting, reverse proxies, or cloud infrastructure may serve unrelated parties; this overlap is a weak signal and does not establish ownership."},
+ {c:["DNS-03 · A record","support.vendor.example","198.51.100.24"],source:"dns",d:"The vendor's support subdomain has a different documentation-only IP. Different hosting addresses do not rule out a relationship."},
+ {c:["CT-01 · Certificate log","support.vendor.example","SANs: vendor.example, support.vendor.example"],source:"cert",d:"A fictional certificate transparency record lists both domain names as Subject Alternative Names (SANs). This supports the observed relationship alongside the official site link. It is not independent proof of legal ownership."},
+ {c:["CT-02 · Certificate log","vendor-help.example","SAN: vendor-help.example"],source:"cert",d:"This certificate lists only vendor-help.example. A certificate can establish certain facts about domain validation and issuance, but its presence does not prove that a site is trusted or malicious."},
+ {c:["RDAP-01 · Registration","vendor.example","Created 2021; registrant details redacted"],source:"rdap",d:"Fictional registration record. RDAP (Registration Data Access Protocol) provides registration information. Some registrant information may be redacted; the registration age does not establish whether the website is legitimate."},
+ {c:["RDAP-02 · Registration","vendor-help.example","Created recently; registrant details redacted"],source:"rdap",d:"A recent registration and a similar-looking name may warrant review when combined with other evidence, but neither is proof of malicious intent. Corroborate with reliable sources and state the uncertainty."}
+ ],
+ qs:[
+ {q:"Which domain is most strongly supported as the vendor's intended support service?",a:["vendor-help.example, because its DNS address is identical","support.vendor.example, because the official help page links to it and certificate evidence corroborates the relationship","Any domain that starts with vendor","All domains that have certificates"],correct:1,ex:"The direct official reference and corroborating certificate information make support.vendor.example the strongest lead. Shared hosting or similar names alone do not prove organizational control."},
+ {q:"The vendor and vendor-help.example share an IP. What does that establish?",a:["They are definitely operated by the same organization","vendor-help.example is definitely malicious","They share an observed infrastructure address; more context is needed","The IP address proves an active compromise"],correct:2,ex:"Many unrelated domains can share an infrastructure address. Document the observation, then look for independent supporting evidence and alternative explanations."},
+ {q:"What is the most appropriate next step for vendor-help.example?",a:["Report that it is malicious because its registration is recent","Contact unrelated private individuals to investigate ownership","Treat the domain as trusted because it has HTTPS","Corroborate with official vendor information and additional public records; document sources, dates, and confidence"],correct:3,ex:"Good OSINT separates observable facts from hypotheses. Stay within authorized, public sources; explain what the records show, limitations, and what needs verification before making a decision."}
+ ]
+},
+{
  id:"nist",icon:"GRC",title:"NIST risk & controls",sub:"CSF 2.0 · RMF",category:"Governance & risk",time:"4–5 min",
  description:"Explore two distinct NIST frameworks: the Cybersecurity Framework (CSF) organizes cybersecurity outcomes, while the Risk Management Framework (RMF) describes a risk management process for systems.",
  why:"During my internship, I helped develop security policies, procedures and system security plans aligned with the NIST RMF.",
@@ -225,7 +247,7 @@ function renderAll(){
 }
 function renderCompletion(){
  const n=progress();
- $("#lab-completion").innerHTML=n===total?'<div class="complete-banner"><b>All '+total+' decisions solved.</b> You have completed all seven fictional analyst scenarios. Revisit any investigation to review the reasoning.</div>':"";
+ $("#lab-completion").innerHTML=n===total?'<div class="complete-banner"><b>All '+total+' decisions solved.</b> You have completed all '+lessons.length+' fictional analyst scenarios. Revisit any investigation to review the reasoning.</div>':"";
 }
 function controls(items,label="View"){
  return '<div class="evidence-control"><span class="control-label">'+escapeHtml(label)+'</span>'+items.map(([value,name,active])=>'<button type="button" class="chip-button '+(active?'active':'')+'" data-filter="'+escapeHtml(value)+'" aria-pressed="'+Boolean(active)+'">'+escapeHtml(name)+'</button>').join("")+'</div>';
@@ -243,6 +265,7 @@ function renderTable(l){
  if(l.type==="vuln"&&evidenceState.filter==="public")rows=rows.filter(r=>r.exposure==="public");
  if(l.type==="vuln"&&evidenceState.sort)rows.sort((a,b)=>b.cvss-a.cvss);
  if(l.type==="web"&&evidenceState.filter!=="all")rows=rows.filter(r=>r.account===evidenceState.filter);
+ if(l.type==="osint"&&evidenceState.filter!=="all")rows=rows.filter(r=>r.source===evidenceState.filter);
  let top="";
  if(l.type==="signin"){
   top=controls([["all","All events",evidenceState.queryPreset==="all"],["failed","Failures only",evidenceState.queryPreset==="failed"]],"KQL preset")+
@@ -251,6 +274,11 @@ function renderTable(l){
  if(l.type==="endpoint")top=controls([["all","All events",evidenceState.filter==="all"],["user","User process chain",evidenceState.filter==="user"],["maintenance","Maintenance chain",evidenceState.filter==="maintenance"]],"Filter");
  if(l.type==="vuln")top=controls([["all","All assets",evidenceState.filter==="all"],["public","Internet-facing",evidenceState.filter==="public"],["sort",evidenceState.sort?"CVSS ↓":"Sort by CVSS",evidenceState.sort]],"View");
  if(l.type==="web")top=controls([["all","Compare both",evidenceState.filter==="all"],["A","Account A",evidenceState.filter==="A"],["B","Account B",evidenceState.filter==="B"]],"Test identity");
+ if(l.type==="osint"){
+  top=controls([["all","All records",evidenceState.filter==="all"],["web","Official site",evidenceState.filter==="web"],["dns","DNS",evidenceState.filter==="dns"],["cert","Certificates",evidenceState.filter==="cert"],["rdap","Registration",evidenceState.filter==="rdap"]],"Source");
+  const hints={all:"Compare several independent public sources before drawing a conclusion.",web:"Official public information can directly support a relationship; check the source and freshness.",dns:"DNS records show how a name resolves, not necessarily who operates all infrastructure.",cert:"Certificate transparency logs provide issuance records and domain names, not definitive ownership or trust.",rdap:"Registration records can provide domain dates and registrar information; some details may be redacted."};
+  top+='<div class="osint-source-hint"><strong>What to look for:</strong> '+escapeHtml(hints[evidenceState.filter]||hints.all)+'</div>';
+ }
  if(evidenceState.detail!==null&&!rows.some(r=>r.index===evidenceState.detail))evidenceState.detail=null;
  const table='<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable '+escapeHtml(l.evidenceTitle)+'"><table class="evidence-table"><thead><tr>'+l.headers.map(h=>'<th scope="col">'+escapeHtml(h)+'</th>').join("")+'</tr></thead><tbody>'+
  rows.map(r=>'<tr data-row="'+r.index+'" class="'+(evidenceState.detail===r.index?"selected":"")+'">'+r.c.map((c,i)=>i===0?'<td><button type="button" class="row-selector" data-evidence="'+r.index+'" aria-label="Inspect '+escapeHtml(c)+'">'+cell(c)+'</button></td>':'<td>'+cell(c)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
@@ -338,7 +366,7 @@ function renderReference(l){
 }
 function renderEvidence(){
  const l=current(),html=l.type==="exposure"?renderExposure(l):l.type==="nist"?renderReference(l):renderTable(l);
- $("#evidence-panel").innerHTML='<section class="evidence" aria-label="Investigation evidence"><div class="evidence-head"><strong>'+escapeHtml(l.evidenceTitle)+'</strong><span>READ-ONLY TRAINING</span></div>'+html+sourceLine(l)+'</section>';
+ $("#evidence-panel").innerHTML='<section class="evidence '+(l.type==="osint"?"osint-evidence":"")+'" aria-label="Investigation evidence"><div class="evidence-head"><strong>'+escapeHtml(l.evidenceTitle)+'</strong><span>READ-ONLY TRAINING</span></div>'+html+sourceLine(l)+'</section>';
 }
 function renderQuestion(focusChoice=false){
  const l=current(),q=l.qs[questionIndex],done=isSolved(l,questionIndex),feedback=checked?'<div class="answer-feedback '+(checked==="wrong"?"wrong":"")+'" role="status"><strong>'+(checked==="correct"?"Correct — well reasoned.":"Not quite. Think about the evidence and try again.")+'</strong>'+escapeHtml(q.ex)+'</div>':"";
