@@ -58,22 +58,37 @@ const lessons = [
  ]
 },
 {
- id:"osint",icon:"OSINT",title:"Infrastructure investigation",sub:"DNS · certificates · records",category:"Threat intelligence",time:"4–5 min",
- description:"A fictional supplier domain appears related to another domain. Explore the synthetic infrastructure graph and identify which evidence deserves further investigation.",
- why:"I research public infrastructure records and vendor relationships to identify potential supply-chain exposure. My fusion platform explores whether records can be meaningfully clustered.",
- evidenceTitle:"Infrastructure correlation graph · illustrative",type:"osint",source:["ICANN: Registration Data Lookup","https://lookup.icann.org/en"],
- nodes:[
- {name:"vendor.example",label:"Supplier domain",detail:"Fictional supplier domain. The DNS history shows 203.0.113.10 and later 198.51.100.20. Certificate A lists vendor.example and api-vendor.example."},
- {name:"203.0.113.10",label:"Shared hosting IP",detail:"Vendor and unrelated.example resolved to this hosting-provider IP in overlapping time windows. Shared hosting is weak evidence of common control.",ip:true},
- {name:"unrelated.example",label:"Other tenant",detail:"Shares one hosting IP with the vendor, but has a separate certificate and unrelated DNS history."},
- {name:"api-vendor.example",label:"Related candidate",detail:"Listed alongside vendor.example on Certificate A. Both domains later moved to 198.51.100.20 in matching time windows; corroborating evidence for further review, not proof of ownership."},
- {name:"198.51.100.20",label:"New shared IP",detail:"Vendor and API domain resolve here after a simultaneous fictional DNS change. More informative when considered alongside the certificate history.",ip:true},
- {name:"Certificate A",label:"Same SAN list",detail:"Fictional certificate transparency entry lists both vendor and API domains as Subject Alternative Names (SANs). Managed certificates can group unrelated parties; verify the relationship using additional evidence."}
+ id:"exposure",icon:"EXP",title:"Threat exposure alerts",sub:"Early-warning correlation",category:"Threat intelligence · Project demo",time:"4–5 min",
+ description:"Imagine three new threat reports arrive. Instead of investigating every report manually, run a correlation against a fictional organization's inventory, identities and logs to find which threats may be relevant to it.",
+ why:"My Threat Exposure Fusion Platform is a project in development. This read-only proof of concept demonstrates how emerging intelligence can be compared with an authorized environment to surface actionable leads, without assuming a match means compromise.",
+ evidenceTitle:"Threat Exposure Fusion Engine",type:"exposure",source:["NIST: Zero-day attack","https://csrc.nist.gov/glossary/term/zero_day_attack"],source2:["CISA: Known Exploited Vulnerabilities","https://www.cisa.gov/known-exploited-vulnerabilities-catalog"],source3:["Microsoft Learn: Threat indicator matching","https://learn.microsoft.com/en-us/azure/sentinel/use-threat-indicators-in-analytics-rules"],source4:["Have I Been Pwned: Verified domain search","https://haveibeenpwned.com/API/v3"],
+ feeds:[
+ {id:"vulnerability",title:"Emerging vulnerability",short:"Vendor bulletin",priority:"Urgent",status:"bad",source:"Fictional vendor advisory · new report",label:"LAB-ADV-042",summary:"The invented Northstar Access Gateway vendor reports active exploitation of an emerging vulnerability affecting versions 4.2.0 to 4.2.4, inclusive. No CVE or patch has been announced in this hypothetical scenario.",criteria:"Match vendor/product and affected software versions; prioritize exposed systems.",product:"Northstar Access Gateway",min:"4.2.0",max:"4.2.4",headers:["Asset","Software","Version","Exposure","Result"],next:"Verify installed versions and exposure with asset owners; review the vendor’s approved interim mitigation guidance and relevant logs. Track updates when a patch is released."},
+ {id:"identity",title:"Reported credential exposure",short:"Dark web / breach feed",priority:"High",status:"warn",source:"Fictional, authorized exposure-intelligence provider",label:"LAB-BREACH-011",summary:"A hypothetical dark-web credential-exposure report names sam@org.example. No password, token or stolen data is collected or displayed. The report requires validation.",criteria:"Match the reported identity to authorized internal account records.",identity:"sam@org.example",headers:["Identity","Account state","Result"],next:"Validate the report and affected identity; review recent authentication activity and follow the organization’s approved account-protection procedure."},
+ {id:"indicator",title:"Suspicious domain indicator",short:"Threat intelligence feed",priority:"Review",status:"info",source:"Fictional threat-intelligence advisory",label:"LAB-IOC-028",summary:"A synthetic threat report lists relay-verify.example as a suspicious domain. The indicator is an investigative lead, not verified evidence of a compromised device.",criteria:"Compare the exact normalized domain to recent DNS log records.",domain:"relay-verify.example",headers:["UTC","Host","DNS query","Result"],next:"Review the matched DNS event in context, including the responsible process, connection outcome and endpoint telemetry; validate indicator confidence and freshness."}
+ ],
+ inventory:[
+ {name:"EDGE-01",product:"Northstar Access Gateway",version:"4.2.3",public:true,role:"Primary external access gateway; business-critical."},
+ {name:"EDGE-02",product:"Northstar Access Gateway",version:"4.2.4",public:true,role:"Secondary external access gateway; business-critical."},
+ {name:"EDGE-03",product:"Northstar Access Gateway",version:"4.2.0",public:false,role:"Internal gateway; no public route recorded."},
+ {name:"EDGE-04",product:"Northstar Access Gateway",version:"4.1.9",public:false,role:"Internal lab gateway; recorded version falls outside the advisory’s stated affected range."},
+ {name:"EDGE-05",product:"Northstar Access Gateway",version:null,public:true,role:"Version inventory is incomplete; verify the installed software before determining exposure."},
+ {name:"WEB-01",product:"Northstar Web Server",version:"4.2.3",public:true,role:"Different product; identical version number alone is not an advisory match."}
+ ],
+ identities:[
+ {name:"sam@org.example",state:"Active",detail:"Fictional account appears in the example breach report; an identity match does not establish that current credentials are valid or that the account was misused."},
+ {name:"jordan@org.example",state:"Active",detail:"No direct match to the supplied exposure report. This assessment does not cover other breach reports."},
+ {name:"alex@org.example",state:"Disabled",detail:"No direct match to the supplied exposure report."}
+ ],
+ dns:[
+ {name:"09:12:03",host:"LAB-07",domain:"updates.org.example",detail:"Example routine DNS activity, no direct match to this threat indicator."},
+ {name:"09:15:44",host:"LAB-07",domain:"relay-verify.example",detail:"Exact match to the fictional indicator. A DNS query alone does not establish a successful connection or compromise."},
+ {name:"09:23:10",host:"LAB-08",domain:"portal.org.example",detail:"No direct match to this threat indicator."}
  ],
  qs:[
- {q:"Which relationship is the strongest lead to examine further?",a:["vendor.example and unrelated.example: a single shared hosting IP","Every domain with a similar name","vendor.example and api-vendor.example: certificate overlap plus matching DNS changes","Any domain with an HTTPS certificate"],correct:2,ex:"Independent evidence that agrees across certificate and DNS history makes a more useful lead than one shared IP. It still does not prove common ownership or malicious activity."},
- {q:"Why is a shared IP alone a weak signal?",a:["IP addresses can never be associated with domains","Cloud and hosting providers often serve many unrelated tenants from the same infrastructure","DNS records never change","A shared IP always means the domains are aliases"],correct:1,ex:"Shared hosting, CDNs and other infrastructure services create coincidental overlaps. Investigate time, certificate, ownership and provider context."},
- {q:"What should an analyst communicate to a stakeholder?",a:["The domains are definitely controlled by the same organization","The domains must be malicious","The shared IP proves a supply-chain compromise","The observed evidence, level of confidence, limitations and what to verify next"],correct:3,ex:"Separate observations from hypotheses. Explain confidence and alternative explanations, then corroborate using appropriate publicly available records or authorized internal sources."}
+ {q:"Run the correlation. Which known-version systems should you validate most urgently for the emerging VPN advisory?",a:["WEB-01, because the version number looks similar","EDGE-01 and EDGE-02 — affected versions on internet-facing gateways","Only EDGE-04, because it has the oldest version","All systems have equal exposure"],correct:1,ex:"EDGE-01 and EDGE-02 match the affected product and inclusive version range, and both are internet-facing. EDGE-03 also matches and needs review. Check the unknown version on EDGE-05 rather than assuming it is safe."},
+ {q:"The identity report and DNS advisory also produced matches. What can the platform conclude?",a:["Every matched system and account is definitely compromised","The identity report contains a working password","Both are relevant leads that require corroboration; a match is not proof of compromise","The reports can be ignored if no vulnerability scan finding exists"],correct:2,ex:"Account exposure and indicator matches can warrant investigation, but external reports can be incomplete or stale and DNS activity does not establish compromise. Validate against additional evidence and source confidence."},
+ {q:"EDGE-05 has no recorded software version. How should the engine represent its exposure?",a:["Needs validation — the product matches, but the affected version is unknown","Not at risk because the version field is empty","Confirmed vulnerable because it is internet-facing","Remove it from the inventory"],correct:0,ex:"Missing inventory information is uncertainty, not a negative result. Confirm the installed version and current advisory details before determining exposure. Previously unknown vulnerabilities are not automatically discoverable by this demo."}
  ]
 },
 {
@@ -154,7 +169,7 @@ try { const saved = JSON.parse(localStorage.getItem(storageKey)||"{}"); if(saved
 const keyFor=(lesson,index)=>lesson.id+":"+index;
 const isSolved=(lesson,index)=>solved[keyFor(lesson,index)]===true;
 let lessonIndex=0, questionIndex=0, selected=null, checked=null;
-let evidenceState = {filter:"all", queryPreset:"all", sort:false, detail:null, framework:"csf"};
+let evidenceState = {filter:"all", queryPreset:"all", sort:false, detail:null, framework:"csf", threatFeed:"vulnerability", correlationRan:false};
 let questionMemory = {};
 const navEl=$("#lesson-nav"),workspace=$("#lab-workspace");
 const current=()=>lessons[lessonIndex];
@@ -191,7 +206,7 @@ function selectLesson(i, focus=false){
  lessonIndex=i;questionIndex=0;
  const firstUnsolved=current().qs.findIndex((_,j)=>!isSolved(current(),j));
  if(firstUnsolved>=0) questionIndex=firstUnsolved;
- evidenceState={filter:"all",queryPreset:"all",sort:false,detail:null,framework:"csf"};
+ evidenceState={filter:"all",queryPreset:"all",sort:false,detail:null,framework:"csf",threatFeed:"vulnerability",correlationRan:false};
  loadQuestionMemory();renderAll();
  if(focus) navEl.querySelector('[data-lesson="'+i+'"]').focus({preventScroll:true});
 }
@@ -204,7 +219,7 @@ function renderAll(){
  const l=current();
  renderSidebar();
  workspace.innerHTML='<div id="lab-completion"></div><div class="lesson-header"><div><p class="mono">'+escapeHtml(l.category)+'</p><h3 id="lesson-heading" tabindex="-1">'+escapeHtml(l.title)+'</h3></div><span class="time-pill">'+escapeHtml(l.time)+'</span></div>'+
- '<p class="lesson-description">'+escapeHtml(l.description)+'</p><div class="why"><b>In my work</b><span>'+escapeHtml(l.why)+'</span></div>'+
+ '<p class="lesson-description">'+escapeHtml(l.description)+'</p><div class="why"><b>'+(l.type==="exposure"?"Project concept":"In my work")+'</b><span>'+escapeHtml(l.why)+'</span></div>'+
  '<div id="evidence-panel"></div><div id="question-panel"></div>';
  renderEvidence();renderQuestion();renderCompletion();
 }
@@ -218,7 +233,7 @@ function controls(items,label="View"){
 function cell(value){return Array.isArray(value)?'<span class="status '+escapeHtml(value[1])+'">'+escapeHtml(value[0])+'</span>':escapeHtml(value)}
 function evidenceDetail(text){return '<div class="evidence-detail" id="evidence-detail" aria-live="polite">'+text+'</div>'}
 function sourceLine(l){
- const s=[l.source,l.source2].filter(Boolean).map(a=>'<a href="'+escapeHtml(a[1])+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(a[0])+' ↗</a>');
+ const s=[l.source,l.source2,l.source3,l.source4].filter(Boolean).map(a=>'<a href="'+escapeHtml(a[1])+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(a[0])+' ↗</a>');
  return '<div class="source-line">Learn more: '+s.join(" · ")+'</div>';
 }
 function renderTable(l){
@@ -244,11 +259,76 @@ function renderTable(l){
  if(l.type==="vuln")description+=' <span style="color:var(--faint)">*Illustrative CVSS values; not actual plugin or advisory results.</span>';
  return top+table+evidenceDetail(description);
 }
-function renderGraph(l){
- const points=[[16.7,23],[50,23],[83.3,23],[16.7,77],[50,77],[83.3,77]];
- const edges=[[0,1,false],[1,2,false],[0,3,true],[0,4,true],[3,4,true],[3,5,true],[0,5,true]];
- const lines=edges.map(([a,b,strong])=>'<line x1="'+points[a][0]+'" y1="'+points[a][1]+'" x2="'+points[b][0]+'" y2="'+points[b][1]+'" stroke="'+(strong?"#9f85ed":"#63869c")+'" stroke-width="'+(strong?1.1:.6)+'" '+(strong?"":'stroke-dasharray="2 2"')+'/>').join("");
- return '<div class="graph-wrap"><svg class="graph-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+lines+'</svg><div class="graph-nodes">'+l.nodes.map((n,i)=>'<button type="button" class="graph-node '+(n.ip?'ip ':'')+(evidenceState.detail===i?"active":"")+'" data-evidence="'+i+'">'+escapeHtml(n.name)+'<small>'+escapeHtml(n.label)+'</small></button>').join("")+'</div></div>'+evidenceDetail(evidenceState.detail===null?'<span class="eyebrow-inline">Graph explorer</span>Select a node to inspect its records. Solid purple links indicate stronger corroborating leads; dashed links indicate shared hosting.':'<span class="eyebrow-inline">'+escapeHtml(l.nodes[evidenceState.detail].name)+'</span>'+escapeHtml(l.nodes[evidenceState.detail].detail));
+// A small, deterministic correlation engine for fictional, authorized sample data.
+// It deliberately distinguishes a potential match from a confirmed compromise.
+function normalizeIndicator(value){return String(value??"").trim().toLowerCase().replace(/\.$/,"")}
+function parseVersion(value){
+ if(typeof value!=="string"||!/^\d+\.\d+\.\d+$/.test(value.trim()))return null;
+ const parts=value.trim().split(".").map(Number);
+ return parts.every(Number.isSafeInteger)?parts:null;
+}
+function compareVersions(a,b){
+ const av=parseVersion(a),bv=parseVersion(b);if(!av||!bv)return null;
+ for(let i=0;i<3;i++){if(av[i]!==bv[i])return av[i]<bv[i]?-1:1}
+ return 0;
+}
+function exposureRecords(l,feed){
+ if(feed.id==="vulnerability")return l.inventory.map((record,index)=>({record,index,c:[record.name,record.product,record.version||"Unknown",record.public?"Internet-facing":"Internal"],d:record.role}));
+ if(feed.id==="identity")return l.identities.map((record,index)=>({record,index,c:[record.name,record.state],d:record.detail}));
+ return l.dns.map((record,index)=>({record,index,c:[record.name,record.host,record.domain],d:record.detail}));
+}
+function correlateThreat(l,feed){
+ return exposureRecords(l,feed).map(row=>{
+  const r=row.record;let kind="miss",status=["No direct match","info"],reason="";
+  if(feed.id==="vulnerability"){
+   if(normalizeIndicator(r.product)!==normalizeIndicator(feed.product)){
+    status=["Different product","info"];reason="Advisory product does not match this record. A matching version number alone is not sufficient.";
+   }else{
+    const lower=compareVersions(r.version,feed.min),upper=compareVersions(r.version,feed.max);
+    if(lower===null||upper===null){
+     kind="unknown";status=["Needs validation","warn"];reason="Product matches, but the recorded version cannot be evaluated. Confirm the installed version; do not assume it is unaffected.";
+    }else if(lower>=0&&upper<=0){
+     kind="match";status=r.public?["Match · exposed","bad"]:["Match · internal","warn"];
+     reason="The product and version match the advisory’s affected range. "+(r.public?"Internet exposure raises urgency. ":"Internal exposure still requires assessment. ")+"This is potential exposure, not proof of exploitation.";
+    }else{
+     status=["Outside range","info"];reason="The recorded version is outside the stated affected range. This does not establish safety from other threats.";
+    }
+   }
+  }else if(feed.id==="identity"){
+   if(normalizeIndicator(r.name)===normalizeIndicator(feed.identity)){kind="match";status=["Exposure lead","warn"];reason="Reported identity matches an account in this sample inventory. The report does not prove access or current credential validity.";}
+   else{reason="The identity does not directly match the fictional breach report. Other reports are outside this comparison.";}
+  }else if(feed.id==="indicator"){
+   if(normalizeIndicator(r.domain)===normalizeIndicator(feed.domain)){kind="match";status=["Indicator match","warn"];reason="The observed DNS query matches the source indicator. Investigate event context before drawing conclusions about compromise.";}
+   else{reason="No exact domain match to this report in the selected sample record.";}
+  }
+  return {...row,kind,status,reason};
+ });
+}
+function runExposureCorrelation(l){
+ const results={};
+ l.feeds.forEach(feed=>{results[feed.id]=correlateThreat(l,feed)});
+ return results;
+}
+function renderExposure(l){
+ const feed=l.feeds.find(f=>f.id===evidenceState.threatFeed)||l.feeds[0];
+ const ran=evidenceState.correlationRan===true;
+ const data=ran?evidenceState.correlations[feed.id]:exposureRecords(l,feed).map(r=>({...r,kind:"pending",status:["Not checked","info"],reason:"Run the correlation to compare this record with the selected intelligence report."}));
+ const feeds='<div class="fusion-feed-grid">'+l.feeds.map(f=>'<button type="button" class="fusion-feed '+(feed.id===f.id?'active':'')+'" data-filter="'+escapeHtml(f.id)+'" aria-pressed="'+(feed.id===f.id)+'"><span class="fusion-feed-type">'+escapeHtml(f.short)+'</span><strong>'+escapeHtml(f.title)+'</strong><span class="status '+escapeHtml(f.status)+'">'+escapeHtml(f.priority)+'</span></button>').join("")+'</div>';
+ const advisory='<div class="fusion-advisory"><div class="fusion-advisory-meta"><span class="mono">'+escapeHtml(feed.label)+'</span><span>'+escapeHtml(feed.source)+'</span></div><p>'+escapeHtml(feed.summary)+'</p><div class="fusion-criterion"><strong>Comparison:</strong> '+escapeHtml(feed.criteria)+'</div></div>';
+ const run='<div class="fusion-run"><div><strong>Correlate against the sample environment</strong><p>Three external reports · '+(l.inventory.length+l.identities.length+l.dns.length)+' internal records</p></div><button type="button" id="run-correlation" data-correlate class="btn primary"><span aria-hidden="true">↻</span> '+(ran?"Run again":"Run all correlations")+'</button></div>';
+ let summary="";
+ if(ran){
+  const results=evidenceState.correlations;
+  const matches=id=>results[id].filter(r=>r.kind==="match").length;
+  const unknown=results.vulnerability.filter(r=>r.kind==="unknown").length;
+  const tiles=[["Asset matches",matches("vulnerability"),"danger"],["Identity leads",matches("identity"),"warning"],["Log matches",matches("indicator"),"warning"],["Needs validation",unknown,"uncertain"]];
+  summary='<div class="fusion-results" role="status" aria-live="polite"><div class="fusion-results-heading"><span class="fusion-pulse-dot"></span><strong>Correlation complete</strong><span>Results across all three reports</span></div><div class="fusion-summary-grid">'+tiles.map(([label,value,color])=>'<div class="fusion-stat '+color+'"><span>'+escapeHtml(label)+'</span><b>'+value+'</b></div>').join("")+'</div></div>';
+ }
+ const table='<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable internal record comparison"><table class="evidence-table fusion-table"><thead><tr>'+feed.headers.map(h=>'<th scope="col">'+escapeHtml(h)+'</th>').join("")+'</tr></thead><tbody>'+data.map(row=>'<tr data-row="'+row.index+'" class="'+(evidenceState.detail===row.index?'selected ':'')+(ran&&row.kind==="match"?'fusion-matched':ran&&row.kind==="unknown"?'fusion-unknown':'')+'">'+row.c.map((c,i)=>i===0?'<td><button type="button" class="row-selector" data-evidence="'+row.index+'" aria-label="Inspect '+escapeHtml(c)+'">'+cell(c)+'</button></td>':'<td>'+cell(c)+'</td>').join("")+'<td>'+cell(row.status)+'</td></tr>').join("")+'</tbody></table></div>';
+ const matchCount=data.filter(r=>r.kind==="match").length,unknownCount=data.filter(r=>r.kind==="unknown").length;
+ const detail=evidenceState.detail!==null&&data[evidenceState.detail]?'<span class="eyebrow-inline">Record detail</span>'+escapeHtml(data[evidenceState.detail].d)+' '+escapeHtml(data[evidenceState.detail].reason):ran?'<span class="eyebrow-inline">Selected report</span>'+matchCount+' match'+(matchCount===1?"":"es")+' · '+unknownCount+' need'+(unknownCount===1?"s":"")+' validation. Select a record to inspect the reasoning. A non-match is not proof of safety.':'<span class="eyebrow-inline">Ready to compare</span>Run the correlation to see which records match. Select any report to review its criteria.';
+ const next=ran?'<div class="fusion-next"><strong>Recommended next step</strong><p>'+escapeHtml(feed.next)+'</p></div>':"";
+ return '<div class="fusion-panel"><p class="fusion-panel-label">External intelligence reports</p>'+feeds+advisory+run+summary+'</div>'+table+evidenceDetail(detail)+next;
 }
 function renderReference(l){
  const framework=evidenceState.framework,refs=l.refs[framework];
@@ -257,11 +337,12 @@ function renderReference(l){
  evidenceDetail(evidenceState.detail===null?'<span class="eyebrow-inline">Reference</span>Select a framework element to learn what it means.':'<strong>'+escapeHtml(refs[evidenceState.detail][1])+'</strong> — '+escapeHtml(refs[evidenceState.detail][2]));
 }
 function renderEvidence(){
- const l=current(),html=l.type==="osint"?renderGraph(l):l.type==="nist"?renderReference(l):renderTable(l);
+ const l=current(),html=l.type==="exposure"?renderExposure(l):l.type==="nist"?renderReference(l):renderTable(l);
  $("#evidence-panel").innerHTML='<section class="evidence" aria-label="Investigation evidence"><div class="evidence-head"><strong>'+escapeHtml(l.evidenceTitle)+'</strong><span>READ-ONLY TRAINING</span></div>'+html+sourceLine(l)+'</section>';
 }
 function renderQuestion(focusChoice=false){
  const l=current(),q=l.qs[questionIndex],done=isSolved(l,questionIndex),feedback=checked?'<div class="answer-feedback '+(checked==="wrong"?"wrong":"")+'" role="status"><strong>'+(checked==="correct"?"Correct — well reasoned.":"Not quite. Think about the evidence and try again.")+'</strong>'+escapeHtml(q.ex)+'</div>':"";
+ const ready=l.type!=="exposure"||evidenceState.correlationRan;
  const finalQuestion=questionIndex===l.qs.length-1;
  const nextLabel=finalQuestion?(lessonIndex===lessons.length-1?"Next investigation ↻":"Next investigation →"):"Next question →";
  $("#question-panel").innerHTML='<section class="question-area" aria-labelledby="question-heading"><div class="question-meta"><strong>Decision '+(questionIndex+1)+' of '+l.qs.length+'</strong><div class="question-progress" aria-label="Question navigation">'+l.qs.map((_,i)=>'<button type="button" data-question="'+i+'" class="'+(isSolved(l,i)?"checked ":"")+(i===questionIndex?"current":"")+'" aria-label="Question '+(i+1)+(isSolved(l,i)?", solved":"")+'" '+(i===questionIndex?'aria-current="step"':'')+'></button>').join("")+'</div></div>'+
@@ -269,8 +350,8 @@ function renderQuestion(focusChoice=false){
  q.a.map((a,i)=>{
   let cls=(selected===i?"selected ":"")+(checked==="correct"&&i===q.correct?"correct":checked==="wrong"&&selected===i?"wrong":"");
   return '<button type="button" class="option-btn '+cls+'" data-answer="'+i+'" aria-pressed="'+(selected===i)+'" '+(done?'aria-disabled="true"':'')+'><span class="option-letter" aria-hidden="true">'+String.fromCharCode(65+i)+'</span><span>'+escapeHtml(a)+'</span></button>';
- }).join("")+'</div>'+feedback+
- '<div class="question-actions"><div class="nav-steps"><button type="button" class="btn primary" data-check '+(selected===null||done||checked==="wrong"?'disabled':'')+'>'+(done?"✓ Solved":checked==="wrong"?"Choose another answer":"Check answer")+'</button><button type="button" class="btn secondary" data-next>'+nextLabel+'</button></div><div class="nav-steps"><button type="button" class="btn secondary" data-prev '+(questionIndex===0?'disabled':'')+' aria-label="Previous question">← Previous</button></div></div></section>';
+ }).join("")+'</div>'+feedback+(!ready?'<p class="fusion-check-note">Run all correlations above to unlock answer checking.</p>':"")+
+ '<div class="question-actions"><div class="nav-steps"><button type="button" class="btn primary" data-check '+(selected===null||done||checked==="wrong"||!ready?'disabled':'')+'>'+(done?"✓ Solved":checked==="wrong"?"Choose another answer":"Check answer")+'</button><button type="button" class="btn secondary" data-next>'+nextLabel+'</button></div><div class="nav-steps"><button type="button" class="btn secondary" data-prev '+(questionIndex===0?'disabled':'')+' aria-label="Previous question">← Previous</button></div></div></section>';
  if(focusChoice&&selected!==null)$("#question-panel [data-answer='"+selected+"']").focus({preventScroll:true});
  renderCompletion();
 }
@@ -286,7 +367,7 @@ workspace.addEventListener("click",e=>{
    selected=Number(button.dataset.answer);checked=null;remember();renderQuestion(true);return;
   }
   if(button.hasAttribute("data-check")){
-   if(selected===null||button.disabled)return;
+   if(selected===null||button.disabled||(current().type==="exposure"&&!evidenceState.correlationRan))return;
    const l=current(),q=l.qs[questionIndex];
    checked=selected===q.correct?"correct":"wrong";
    if(checked==="correct"){solved[keyFor(l,questionIndex)]=true;save();renderSidebar();}
@@ -303,13 +384,18 @@ workspace.addEventListener("click",e=>{
   if(button.hasAttribute("data-question")){setQuestion(Number(button.dataset.question));return;}
   if(button.hasAttribute("data-filter")){
    const l=current(),val=button.dataset.filter;
-   if(l.type==="nist"){evidenceState.framework=val;evidenceState.detail=null;}
+   if(l.type==="exposure"){evidenceState.threatFeed=val;evidenceState.detail=null;}
+   else if(l.type==="nist"){evidenceState.framework=val;evidenceState.detail=null;}
    else if(l.type==="signin"){evidenceState.queryPreset=val;}
    else if(val==="sort"){evidenceState.sort=!evidenceState.sort;}
    else{evidenceState.filter=val;evidenceState.detail=null;}
    renderEvidence();
    const newButton=$("#evidence-panel [data-filter='"+val+"']");if(newButton)newButton.focus({preventScroll:true});
    return;
+  }
+  if(button.hasAttribute("data-correlate")){
+   if(current().type!=="exposure")return;
+   evidenceState.correlations=runExposureCorrelation(current());evidenceState.correlationRan=true;evidenceState.detail=null;renderEvidence();renderQuestion();$("#run-correlation").focus({preventScroll:true});return;
   }
   if(button.hasAttribute("data-run")){
    evidenceState.filter=evidenceState.queryPreset;evidenceState.detail=null;renderEvidence();$("#run-query").focus({preventScroll:true});return;
@@ -324,7 +410,7 @@ workspace.addEventListener("click",e=>{
 $("#reset-progress").addEventListener("click",()=>{
  if(!Object.keys(solved).length&&!Object.keys(questionMemory).length)return;
  if(!window.confirm("Reset all lab answers and completion progress on this browser?"))return;
- solved={};questionMemory={};save();lessonIndex=0;questionIndex=0;selected=null;checked=null;evidenceState={filter:"all",queryPreset:"all",sort:false,detail:null,framework:"csf"};renderAll();
+ solved={};questionMemory={};save();lessonIndex=0;questionIndex=0;selected=null;checked=null;evidenceState={filter:"all",queryPreset:"all",sort:false,detail:null,framework:"csf",threatFeed:"vulnerability",correlationRan:false};renderAll();
 });
 document.querySelectorAll("[data-launch]").forEach(a=>a.addEventListener("click",()=>{
  const i=lessons.findIndex(l=>l.id===a.dataset.launch);if(i>=0)selectLesson(i);
@@ -461,15 +547,33 @@ globeResize();schedule();
 // Original, lightweight canvas illustrations for the two project cards.
 function paintProject(canvas,kind){
  const g=canvas.getContext("2d"),{w,h,d}=resizeCanvas(canvas);if(!g)return;g.setTransform(d,0,0,d,0,0);
- const purple=kind==="osint",base=purple?"#ad9bf1":"#81cbfa";
+ const purple=kind==="fusion",base=purple?"#ad9bf1":"#81cbfa";
  const grad=g.createRadialGradient(w*.5,h*.52,0,w*.5,h*.52,w*.54);grad.addColorStop(0,purple?"#33284d":"#153b56");grad.addColorStop(1,"#0c1722");g.fillStyle=grad;g.fillRect(0,0,w,h);
  g.fillStyle=purple?"#9184bc32":"#87bcd633";for(let x=10;x<w;x+=15)for(let y=8;y<h;y+=15){g.beginPath();g.arc(x,y,.65,0,Math.PI*2);g.fill()}
  const centerX=w*.5,centerY=h*.5,s=Math.min(w/420,h/170);
  if(purple){
-  const nodes=[[.06,.45],[.15,.19],[.17,.78],[.31,.32],[.34,.73],[.49,.15],[.51,.52],[.60,.81],[.68,.28],[.77,.63],[.92,.3],[.93,.77]];
-  const links=[[0,1],[0,2],[0,3],[1,3],[1,5],[2,3],[2,4],[3,4],[3,5],[3,6],[4,6],[4,7],[5,6],[5,8],[6,7],[6,8],[6,9],[7,9],[8,9],[8,10],[9,10],[9,11],[10,11]];
-  links.forEach(([a,b],i)=>{g.beginPath();g.moveTo(nodes[a][0]*w,nodes[a][1]*h);g.lineTo(nodes[b][0]*w,nodes[b][1]*h);g.strokeStyle=i%4===0?"#ba9cfa9e":"#9a8bc960";g.lineWidth=i%4===0?1.4:.75;g.stroke()});
-  nodes.forEach(([x,y],i)=>{const cx=x*w,cy=y*h,r=(i===6?10:[3,4,8,9].includes(i)?6:3.8)*Math.max(.8,s);g.fillStyle="#121f2a";g.strokeStyle=base;g.lineWidth=1;g.shadowColor=base;g.shadowBlur=i===6?17:8;g.beginPath();g.arc(cx,cy,r*1.6,0,Math.PI*2);g.fill();g.stroke();g.shadowBlur=0;g.fillStyle=i===6?"#ded2ff":"#bfa7ff";g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fill()});
+  g.save();g.translate(centerX,centerY);g.scale(s,s);
+  // Three intelligence reports → one correlation engine → three internal record categories.
+  const left=[[-188,-58,"ADVISORY"],[-188,-16,"BREACH"],[-188,26,"INDICATOR"]];
+  const right=[[112,-58,"ASSETS"],[112,-16,"IDENTITIES"],[112,26,"LOGS"]];
+  function tile(x,y,label,col,side){
+   g.shadowColor=col;g.shadowBlur=5;g.fillStyle="#192938";g.strokeStyle=col;g.lineWidth=.9;
+   g.beginPath();if(g.roundRect)g.roundRect(x,y,77,32,5);else g.rect(x,y,77,32);g.fill();g.stroke();g.shadowBlur=0;
+   g.fillStyle=col;g.beginPath();g.arc(x+(side==="left"?8:69),y+16,2.6,0,Math.PI*2);g.fill();
+   g.font="600 9px ui-monospace,monospace";g.textAlign="center";g.textBaseline="middle";g.fillStyle="#e1e8fa";g.fillText(label,x+38.5,y+16);
+  }
+  left.forEach(([x,y],i)=>{
+   g.strokeStyle=i===0?"#c4b3fc":"#9c8fce9c";g.lineWidth=i===0?1.8:1.1;g.beginPath();g.moveTo(x+77,y+16);g.bezierCurveTo(-71,y+16,-72,-4,-40,0);g.stroke();
+  });
+  right.forEach(([x,y],i)=>{
+   g.strokeStyle=i===0?"#7cffe1":"#af9af1a6";g.lineWidth=i===0?1.9:1.1;g.beginPath();g.moveTo(40,0);g.bezierCurveTo(72,-4,78,y+16,x,y+16);g.stroke();
+  });
+  left.forEach(([x,y,label])=>tile(x,y,label,"#b5a0f2","left"));
+  right.forEach(([x,y,label],i)=>tile(x,y,label,i===0?"#79f2d5":"#a894ec","right"));
+  g.strokeStyle="#b6a0fb";g.lineWidth=1;g.setLineDash([3,5]);g.beginPath();g.arc(0,0,52,0,Math.PI*2);g.stroke();g.setLineDash([]);
+  const middle=g.createRadialGradient(-12,-14,3,0,0,44);middle.addColorStop(0,"#354b5d");middle.addColorStop(1,"#1a2237");g.fillStyle=middle;g.strokeStyle="#c7b5ff";g.shadowColor="#9b80e8";g.shadowBlur=18;g.lineWidth=1.5;g.beginPath();g.arc(0,0,40,0,Math.PI*2);g.fill();g.stroke();g.shadowBlur=0;
+  g.strokeStyle="#8dffe5";g.lineWidth=2;g.lineCap="round";g.lineJoin="round";g.beginPath();g.moveTo(-13,-8);g.lineTo(-4,2);g.lineTo(13,-15);g.moveTo(-11,9);g.lineTo(11,9);g.stroke();
+  g.fillStyle="#d8f9f3";g.font="600 9px ui-monospace,monospace";g.textAlign="center";g.textBaseline="middle";g.fillText("CORRELATE",0,23);g.restore();
  }else{
   const panels=[[-16,11],[-8,5],[0,0]];
   g.save();g.translate(centerX,centerY);g.scale(s,s);
@@ -480,6 +584,25 @@ function paintProject(canvas,kind){
   g.restore();
  }
 }
-const artCanvases=[[$("#web-art"),"web"],[$("#osint-art"),"osint"]];
+const artCanvases=[[$("#web-art"),"web"],[$("#fusion-art"),"fusion"]];
 function paintArts(){artCanvases.forEach(([c,k])=>paintProject(c,k))}
 paintArts();if("ResizeObserver" in window){const observer=new ResizeObserver(paintArts);artCanvases.forEach(([c])=>observer.observe(c))}else window.addEventListener("resize",paintArts);
+
+// One-time, restrained scroll motion; native content is never hidden if this fails.
+function enablePageMotion(){
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+ const selectors=".section-head, .work-card, .work-bridge, .lab-shell, .project-card, .timeline-item, .skill, .cert, .education-row";
+ const targets=[...document.querySelectorAll(selectors)];
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   entry.target.classList.add("motion-in");
+   observer.unobserve(entry.target);
+  }
+ },{threshold:.045,rootMargin:"0px 0px -16px 0px"});
+ targets.forEach((target,index)=>{
+  if(target.matches(".work-card, .project-card, .skill, .cert"))target.style.setProperty("--reveal-delay",(index%3)*42+"ms");
+  observer.observe(target);
+ });
+}
+enablePageMotion();

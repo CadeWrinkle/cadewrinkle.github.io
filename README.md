@@ -17,7 +17,7 @@ Keep `index.html`, `styles.css` and `app.js` together in the same directory. The
 
 ## Preview before publishing
 
-Double-click `index.html` (or open it in a browser). All seven scenarios and 22 questions are self-contained. Answers and progress stay in the current browser when local storage is available. Practice data is fictional and is not connected to live security systems.
+Double-click `index.html` (or open it in a browser). All seven scenarios and 22 questions are self-contained. The Threat Exposure Fusion demonstration uses a deterministic correlation engine to compare three fictional external reports (emerging vulnerability, dark-web/breach exposure and threat indicator) against internal sample assets, identities and DNS records. It performs real matching logic locally, but neither retrieves live feeds nor connects with an organization. Answers and progress stay in the current browser when local storage is available. Practice data is fictional and is not connected to live security systems.
 
 ## Deploy from a blank repository
 
@@ -36,8 +36,8 @@ Official GitHub documentation: https://docs.github.com/en/pages/getting-started-
 - Update your professional content, links, and headings in `index.html`.
 - Change colors, typography, layout, breakpoints and other appearance settings in `styles.css`.
 - Edit the `lessons` array in `app.js` to add or revise the investigations. Every question contains its answer and explanation; all evidence records are synthetic.
-- The globe and project illustrations are procedural canvas graphics. No external images need to be maintained.
+- The globe and project illustrations are procedural canvas graphics. No external images need to be maintained. The subtle entrance effects and interaction transitions honor the browser’s reduced-motion preference.
 
 ## Validation
 
-The previous version's interactive logic passed simulated DOM tests for all seven scenarios and all 22 questions. This revision keeps that JavaScript unchanged and adds the recruiter-friendly professional overview, grouped experience, individual certifications, and refined typography in the HTML and CSS. The HTML loads both files by relative paths. It has not yet been visually checked in a real browser in this environment or published. Review on desktop and mobile before deploying.
+Simulated DOM regression checks passed for the seven scenarios and 22 decisions, progress and reset, existing lab filters, all three threat-correlation types, inclusive numeric version matching, different-product rejection, missing version uncertainty, the correlation-run answer gate, record inspection, and report switching. Static HTML and asset-link checks passed. The new demo uses fictional data and cannot establish actual exposure or compromise. The revision has not yet been visually checked in a real browser in this environment or published. Review on desktop and mobile before deploying.
