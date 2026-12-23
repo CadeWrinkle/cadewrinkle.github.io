@@ -1,90 +1,43 @@
-# Cade Wrinkle
+# Cade Wrinkle — Cybersecurity Portfolio
 
-**Cybersecurity Analyst**
+This is a complete, standalone GitHub Pages website. All code and artwork required to run it are included in these files. No package manager, build command, API key, external JavaScript library, hosting service, or backend is required.
 
-I use **Microsoft Sentinel** to review security events in Azure and **Tenable Nessus** to assess vulnerabilities. Outside work, I test web applications through bug bounty programs and build tools for open-source intelligence (OSINT).
+## File structure
 
-[Projects](#projects) · [Experience](#experience) · [Skills](#skills) · [Certifications](#certifications) · [Education](#education)
+```
+/
+├── index.html     # Website content and layout
+├── styles.css     # Responsive dark cyber design
+├── app.js         # Digital globe, project artwork and analyst lab
+├── .nojekyll     # Use GitHub Pages as a plain static site
+└── README.md     # Setup and editing instructions
+```
 
-[GitHub](https://github.com/CadeWrinkle) · [LinkedIn](https://www.linkedin.com/in/cade-wrinkle/)
+Keep `index.html`, `styles.css` and `app.js` together in the same directory. The favicon is embedded in the HTML. The animated globe, graphic cards, scenarios and synthetic evidence are embedded in the JavaScript.
 
-## Projects
+## Preview before publishing
 
-### Web application security
+Double-click `index.html` (or open it in a browser). All seven scenarios and 22 questions are self-contained. Answers and progress stay in the current browser when local storage is available. Practice data is fictional and is not connected to live security systems.
 
-*Independent bug bounty research*
+## Deploy from a blank repository
 
-Can a signed-in user view or change someone else’s private data? That’s one of the first questions I ask when I test an application’s access controls.
+1. On GitHub, create or use the repository named `cadewrinkle.github.io` under the `CadeWrinkle` account.
+2. Add all five files in this folder directly to the repository root, preserving their names. If you are uploading via GitHub's web interface, ensure the hidden `.nojekyll` file is included. In Finder, Command-Shift-Period toggles hidden files.
+3. Commit the files to your intended publishing branch, such as `main`.
+4. In the repository, open **Settings → Pages**. Choose **Deploy from a branch**, select the publishing branch (e.g., `main`) and the **/ (root)** folder, then save.
+5. After the deployment succeeds, visit https://cadewrinkle.github.io/ and test the site.
 
-I use Burp Suite to test web applications and APIs within each program’s authorized scope. I’ve reported insecure direct object references (IDOR), reflected and stored cross-site scripting (XSS), and exposed API tokens.
+If you already have a GitHub Pages site, use a backup/review branch before replacing your existing homepage. Do not remove unrelated repository files without reviewing them. The deployment configuration above assumes that you want to publish this standalone project from the root of a branch, rather than from a GitHub Actions workflow.
 
-### Cyber Threat Fusion Platform
+Official GitHub documentation: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
-*Personal project in development*
+## Customize
 
-Two domains can share an IP address simply because they use the same hosting provider. I’m building a tool to help analysts decide which connections deserve a closer look.
+- Update your professional content, links, and headings in `index.html`.
+- Change colors, typography, layout, breakpoints and other appearance settings in `styles.css`.
+- Edit the `lessons` array in `app.js` to add or revise the investigations. Every question contains its answer and explanation; all evidence records are synthetic.
+- The globe and project illustrations are procedural canvas graphics. No external images need to be maintained.
 
-The platform brings together certificate transparency logs, DNS history, and domain registration records. I’m exploring whether clustering related records can help distinguish infrastructure reuse from coincidental overlap.
+## Validation
 
-## Experience
-
-### Cybersecurity Analyst
-
-*August 2025 – present*
-
-- Review Azure logs and security events in Microsoft Sentinel.
-- Run Tenable Nessus scans and review the vulnerabilities flagged on each system.
-- Research public infrastructure records and vendor relationships to identify potential exposure across the supply chain.
-- Help develop incident response and disaster recovery plans.
-
-### Cybersecurity Intern
-
-*May – August 2025*
-
-- Researched publicly available information about infrastructure, contracts, and personnel to support threat intelligence work.
-- Helped write security policies, standard operating procedures, and system security plans aligned with the NIST Risk Management Framework.
-
-### Computer Support Assistant
-
-*Wright State University · May 2023 – August 2024*
-
-I resolved Windows and macOS support tickets in ServiceNow, configured network drives, installed software, and helped instructors troubleshoot classroom technology.
-
-## Skills
-
-- **Security operations** — Microsoft Sentinel, Azure, Security Onion, Snort, Wireshark
-- **Vulnerability assessment** — Tenable Nessus, OpenVAS, Burp Suite, Nmap
-- **Scripting and data** — Python, PowerShell, Bash, SQL, Git
-- **Systems and networking** — Windows Server, Linux, Active Directory, pfSense, VPNs, VMware, Docker
-
-I’ve written Python scripts to automate OSINT research and parse data. In university labs, I used static and dynamic analysis to study malware behavior. My incident response training covered triage and containment.
-
-## Certifications
-
-- **CompTIA Cybersecurity Analyst (CySA+)** · 2026
-- **CompTIA Security+ and Network+** · 2025
-- **Microsoft Security, Compliance, and Identity Fundamentals (SC-900)** · 2025
-- **TestOut Ethical Hacker Pro and PC Pro** · 2024
-
-I’m currently studying for **CompTIA PenTest+**.
-
-## Education
-
-### M.S. in Cybersecurity and Information Assurance
-
-*Western Governors University*
-
-In progress · Expected graduation in December 2027
-
-### B.S. in Information Technology and Cybersecurity
-
-*Wright State University · May 2025*
-
-I served as treasurer of the university’s Association for Computing Machinery chapter and worked as a teaching assistant from August to December 2024.
-
-### Technical certificates
-
-*Sinclair Community College · 2024*
-
-- Linux Security & Network Essentials
-- Information Systems Security
+The previous version's interactive logic passed simulated DOM tests for all seven scenarios and all 22 questions. This package contains the same JavaScript and stylesheet separated into their own files; the HTML loads both by relative paths. It has not yet been visually checked in a real browser in this environment or published. Review on desktop and mobile before deploying.

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f17">
+<meta name="description" content="Cade Wrinkle, cybersecurity analyst. Security operations, vulnerability assessment, OSINT, and hands-on security investigation demos.">
+<title>Cade Wrinkle | Cybersecurity Analyst</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23080f17'/%3E%3Cpath d='M29 17H20L12 25V39L20 47H29M31 18L39 47L47 28L54 47L60 18' fill='none' stroke='%236af4d0' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+<div class="wrap nav">
+<a href="#top" class="brand" aria-label="Cade Wrinkle — home"><span class="brandmark">CW</span><small>CADE<br>WRINKLE</small></a>
+<nav class="nav-links" id="nav-links" aria-label="Main navigation">
+<a href="#lab">Analyst lab</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#education">Education</a>
+</nav>
+<div class="socials"><a class="nav-social" href="https://github.com/CadeWrinkle" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow">↗</span></a><a class="nav-social" href="https://www.linkedin.com/in/cade-wrinkle/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow">↗</span></a></div>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+</div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+<div class="wrap hero-inner">
+<div class="hero-content">
+<p class="eyebrow">Cybersecurity analyst</p>
+<h1>Cade Wrinkle<span class="accent">.</span></h1>
+<p class="hero-tag">Investigate. Prioritize. Protect.</p>
+<p class="hero-copy">I use <strong>Microsoft Sentinel</strong> to review security events in Azure and <strong>Tenable Nessus</strong> to assess vulnerabilities. Outside work, I test web applications through bug bounty programs and build tools for open-source intelligence (OSINT).</p>
+<div class="hero-actions"><a href="#lab" class="btn primary">Try my analyst lab <span aria-hidden="true">↓</span></a><a href="#projects" class="btn secondary">Explore projects <span aria-hidden="true">↗</span></a></div>
+<div class="tech-line"><span>Security operations</span><span>Vulnerability assessment</span><span>Threat intelligence</span></div>
+</div>
+<div class="globe-module">
+<div class="globe-visual">
+<div class="globe-corner"><strong>INFRASTRUCTURE VIEW</strong><span>Global network visualization</span></div>
+<canvas id="globe" role="img" aria-label="Animated digital globe showing illustrative connections between cities."></canvas>
+</div>
+<div class="globe-controls"><span class="legend"><span class="dot"></span> Illustrative network · drag to rotate</span><button type="button" id="globe-toggle" class="circle-button" aria-pressed="false">Ⅱ Pause</button></div>
+</div>
+</div>
+</section>
+
+<section id="lab" class="section wrap">
+<div class="section-head"><div><p class="section-kicker">Hands-on work sample</p><h2>My daily security review</h2></div><p>Step into the analyst's seat. Inspect simulated telemetry, weigh the evidence and decide what to do next. Each scenario explains the reasoning behind the answer.</p></div>
+<div class="lab-intro"><p class="lab-note"><strong>Seven independent investigations.</strong> All logs, hosts, domains and outcomes are synthetic training examples, not live systems, client data or screenshots of commercial software.</p><p class="lab-counts"><b id="total-lessons">7</b> scenarios &nbsp;·&nbsp; <b id="total-questions">22</b> decisions</p></div>
+<noscript><p class="lab-note">Enable JavaScript to use the interactive analyst lab and digital globe.</p></noscript>
+<div id="lab-shell" class="lab-shell">
+<div class="lab-toolbar"><div class="lab-toolbar-left"><span class="dot"></span> Analyst lab <span style="color:var(--faint);font:10px var(--mono)">/ SIMULATION</span></div><div class="lab-toolbar-right"><span id="progress-label" class="progress-label">0 / 22 checked</span><span id="progress-pct">0%</span><button id="reset-progress" type="button">Reset</button></div></div>
+<div class="progress-track" role="progressbar" id="lab-progress" aria-label="Lab completion" aria-valuemin="0" aria-valuemax="22" aria-valuenow="0"><div class="progress-bar" id="progress-bar"></div></div>
+<div class="lab-body">
+<aside class="lab-sidebar"><p class="sidebar-heading">Choose an investigation</p><nav class="lesson-nav" id="lesson-nav" aria-label="Investigations"></nav><p class="sidebar-help">Work through the scenarios in any order. Review the evidence before answering; you can retry any question.</p></aside>
+<div class="lab-workspace" id="lab-workspace" aria-live="off"></div>
+</div>
+</div>
+</section>
+
+<section id="projects" class="section wrap">
+<div class="section-head"><div><p class="section-kicker">Independent research</p><h2>Projects</h2></div><p>Exploring how applications enforce trust and how digital infrastructure can help reveal relationships.</p></div>
+<div class="projects-grid">
+<article class="project-card"><div class="project-art"><canvas id="web-art" role="img" aria-label="Abstract browser windows protected by an access-control shield"></canvas></div><div class="project-content"><p class="project-category">Bug bounty research</p><h3>Web application security</h3><p><strong>Can a signed-in user view or change someone else’s private data?</strong> That’s one of the first questions I ask when I test an application’s access controls.</p><p>I use Burp Suite to test web applications and APIs within each program’s authorized scope. I’ve reported insecure direct object references (IDOR), reflected and stored cross-site scripting (XSS), and exposed API tokens.</p><div class="project-meta"><span>Burp Suite</span><span>Access control</span><span>APIs</span></div><a class="project-link" href="#lab" data-launch="web">Try the access-control exercise →</a></div></article>
+<article class="project-card purple"><div class="project-art"><canvas id="osint-art" role="img" aria-label="Abstract graph of related digital infrastructure records"></canvas></div><div class="project-content"><p class="project-category">OSINT · In development</p><h3>Cyber Threat Fusion Platform</h3><p><strong>Two domains can share an IP address simply because they use the same hosting provider.</strong> I’m building a tool to help analysts decide which connections deserve a closer look.</p><p>The platform brings together certificate transparency logs, DNS history, and domain registration records. I’m exploring whether clustering related records can help distinguish infrastructure reuse from coincidental overlap.</p><div class="project-meta"><span>Certificate transparency</span><span>DNS history</span><span>Clustering</span></div><a class="project-link" href="#lab" data-launch="osint">Explore the infrastructure exercise →</a></div></article>
+</div>
+</section>
+
+<section id="experience" class="section wrap">
+<div class="section-head"><div><h2>Experience</h2></div></div>
+<div class="timeline">
+<article class="timeline-item current"><div class="timeline-title"><h3>Cybersecurity Analyst</h3><p>August 2025 – present</p></div><div class="timeline-detail"><ul class="list-clean"><li>Review Azure logs and security events in Microsoft Sentinel.</li><li>Run Tenable Nessus scans and review the vulnerabilities flagged on each system.</li><li>Research public infrastructure records and vendor relationships to identify potential exposure across the supply chain.</li><li>Help develop incident response and disaster recovery plans.</li></ul></div></article>
+<article class="timeline-item"><div class="timeline-title"><h3>Cybersecurity Intern</h3><p>May – August 2025</p></div><div class="timeline-detail"><ul class="list-clean"><li>Researched publicly available information about infrastructure, contracts, and personnel to support threat intelligence work.</li><li>Helped write security policies, standard operating procedures, and system security plans aligned with the NIST Risk Management Framework.</li></ul></div></article>
+<article class="timeline-item"><div class="timeline-title"><h3>Computer Support Assistant</h3><p>Wright State University · May 2023 – August 2024</p></div><p class="timeline-detail">I resolved Windows and macOS support tickets in ServiceNow, configured network drives, installed software, and helped instructors troubleshoot classroom technology.</p></article>
+</div>
+</section>
+
+<section id="skills" class="section wrap">
+<div class="section-head"><div><h2>Skills</h2></div></div>
+<div class="skills-grid"><div class="skill"><h3>Security operations</h3><p>Microsoft Sentinel, Azure, Security Onion, Snort, Wireshark</p></div><div class="skill"><h3>Vulnerability assessment</h3><p>Tenable Nessus, OpenVAS, Burp Suite, Nmap</p></div><div class="skill"><h3>Scripting and data</h3><p>Python, PowerShell, Bash, SQL, Git</p></div><div class="skill"><h3>Systems and networking</h3><p>Windows Server, Linux, Active Directory, pfSense, VPNs, VMware, Docker</p></div></div>
+<p class="skills-note">I’ve written Python scripts to automate OSINT research and parse data. In university labs, I used static and dynamic analysis to study malware behavior. My incident response training covered triage and containment.</p>
+</section>
+
+<section id="certifications" class="section wrap">
+<div class="section-head"><div><h2>Certifications</h2></div></div>
+<div class="cert-grid">
+<div class="cert"><span class="cert-icon">CySA+</span><div><strong>CompTIA Cybersecurity Analyst (CySA+)</strong><p>CompTIA</p></div><span class="cert-year">2026</span></div>
+<div class="cert"><span class="cert-icon">S+ N+</span><div><strong>CompTIA Security+ and Network+</strong><p>CompTIA</p></div><span class="cert-year">2025</span></div>
+<div class="cert"><span class="cert-icon">SC900</span><div><strong>Microsoft Security, Compliance, and Identity Fundamentals (SC-900)</strong><p>Microsoft</p></div><span class="cert-year">2025</span></div>
+<div class="cert"><span class="cert-icon">Pro</span><div><strong>TestOut Ethical Hacker Pro and PC Pro</strong><p>TestOut</p></div><span class="cert-year">2024</span></div>
+</div><p class="cert-note">I’m currently studying for <strong>CompTIA PenTest+</strong>.</p>
+</section>
+
+<section id="education" class="section wrap">
+<div class="section-head"><div><h2>Education</h2></div></div>
+<article class="education-row"><div class="education-title"><h3>M.S. in Cybersecurity and Information Assurance</h3><p>Western Governors University</p></div><div class="edu-detail"><span class="in-progress">In progress</span><p>Expected graduation in December 2027</p></div></article>
+<article class="education-row"><div class="education-title"><h3>B.S. in Information Technology and Cybersecurity</h3><p>Wright State University · May 2025</p></div><p class="edu-detail">I served as treasurer of the university’s Association for Computing Machinery chapter and worked as a teaching assistant from August to December 2024.</p></article>
+<article class="education-row"><div class="education-title"><h3>Technical certificates</h3><p>Sinclair Community College · 2024</p></div><ul class="list-clean edu-detail"><li>Linux Security &amp; Network Essentials</li><li>Information Systems Security</li></ul></article>
+</section>
+</main>
+<footer><div class="wrap footer-content"><p>© <span id="year">2026</span> Cade Wrinkle · Cybersecurity Analyst</p><div class="footer-links"><a href="https://github.com/CadeWrinkle" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/cade-wrinkle/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
